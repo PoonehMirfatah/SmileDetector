@@ -1,103 +1,202 @@
+# HappyFace — Smile Detection in Videos
 
-# سامانهٔ تشخیص لبخند در ویدئو
+A Deep Learning course project that detects faces in video files or a webcam feed and classifies each detected face as **Smile** or **No smile**. The project uses PyTorch CNNs trained from scratch on GENKI-4K, OpenCV face detection, and a Tkinter desktop interface.
 
-پروژهٔ درس مبانی یادگیری عمیق. یک CNN کوچک PyTorch روی مجموعهٔ رسمی GENKI-4K آموزش دیده است. در ویدئو، OpenCV محل چهره‌ها را پیدا می‌کند و CNN برای هر چهره یکی از دو برچسب `Smile` و `No smile` را روی فریم می‌نویسد.
+Four experiments compare a small CNN, a deeper CNN, additional lower-face features, and eye-based face alignment. The face-and-mouth model achieved **91.35% test accuracy** on 578 held-out face crops in the recorded experiment.
 
-## اجرای رابط گرافیکی در ویندوز
+## Features
 
-روی `Start_HappyFace.bat` دوبار کلیک کنید. در پنجرهٔ برنامه:
+- Open a video file or use the default webcam.
+- Detect and classify multiple faces in the same frame.
+- Display a bounding box, predicted label, and model score for each detected face.
+- Play, pause, restart, stop, and seek through a video in the desktop interface.
+- Switch models while paused to compare predictions on the same frame.
+- Inspect training curves, confusion matrices, classification metrics, and misclassified examples.
 
-- **Open Video…** یک فایل ویدئو را انتخاب می‌کند و فریم اول را نشان می‌دهد.
-- **Webcam** وب‌کم پیش‌فرض را باز می‌کند.
-- **Group Demo** و **Portrait Demo** دو کلیپ آمادهٔ ارائه را باز می‌کنند.
-- **Model** بین مدل اصلی، CNN عمیق‌تر، CNN دارای شاخهٔ دهان و نسخهٔ هم‌تراز آن جابه‌جا می‌شود. هنگام مکث، عوض کردن مدل پیش‌بینی همان فریم را دوباره محاسبه می‌کند.
-- **Play / Pause** پخش را شروع یا مکث می‌کند. با نوار زمان می‌توانید به فریم دلخواه بروید. **Restart** به ابتدای ویدئو برمی‌گردد و **Stop** فایل یا وب‌کم را می‌بندد.
-- **Current Frame** شمار چهره‌های پیدا‌شده و پیش‌بینی هر کلاس را برای فریم روی صفحه نشان می‌دهد.
+## Installation
 
-رابط گرافیکی با Tkinter اجرا می‌شود و همان مدل و تابع پردازش فریم نسخهٔ خط فرمان را به کار می‌گیرد. پخش ویدئو در پیش‌نمایش بی‌صداست. برای اجرای مستقیم می‌توانید `python app.py` را هم از پوشهٔ پروژه اجرا کنید.
+Use Python 3.10 or later with Tkinter available. The recorded experiments ran with CPU-only PyTorch; the code selects CUDA automatically when available.
 
-## نصب و اجرای خط فرمان
-
-فرمان‌ها را از پوشهٔ پروژه اجرا کنید. برای نصب از Python 3.10 یا جدیدتر استفاده کنید.
-
-```powershell
-python -m pip install -r requirements.txt
-python video.py --input demo/dublin.mp4
-python video.py --camera 0
-```
-
-اجرای اول ورودی چندچهره‌ای را پخش می‌کند و اجرای دوم وب‌کم را باز می‌کند. با `Space` تصویر را مکث یا ادامه دهید و با `Q` از برنامه خارج شوید. خروجی‌های `results/dublin_annotated.mp4` و `results/portrait_annotated.mp4` برای نمایش آماده‌اند. برای پردازش و ذخیرهٔ دوبارهٔ ویدئو بدون باز کردن پنجره از دستور زیر استفاده کنید. خروجی MP4 فقط تصویر دارد.
+Run the following commands from the repository root. A virtual environment is recommended.
 
 ```powershell
-python video.py --input demo/dublin.mp4 --output results/dublin_annotated.mp4 --no-display
-python video.py --input demo/portrait.webm --output results/portrait_annotated.mp4 --no-display
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ```
 
-## آماده‌سازی و آموزش دوباره
+The project dependencies include PyTorch, NumPy, OpenCV, scikit-learn, Matplotlib, and Pillow. Tkinter is included in standard Windows Python installations; other installations may require their distribution's Tkinter package.
 
-فایل رسمی `data/genki4k.tar` در پوشهٔ پروژه موجود است. اگر پوشه را بدون داده جابه‌جا کردید، همان آرشیو را از صفحهٔ دانشگاه بگیرید. اسکریپت مستقیماً از آرشیو می‌خواند.
+## Desktop Application
 
-```powershell
-python prepare_data.py
-python train.py
-```
+On Windows, double-click `Start_HappyFace.bat` after installing the dependencies. The launcher checks the local `.venv` first, then an Anaconda installation, then Python launchers on `PATH`.
 
-برای اجرای سریع آزمایشی و نگه داشتن خروجی‌های اصلی، از مسیر جدا برای خروجی استفاده کنید.
-
-```powershell
-python train.py --epochs 1 --output results/smoke
-```
-
-| فایل | کارکرد |
+| Control | Action |
 | --- | --- |
-| `prepare_data.py` | تطبیق شناسهٔ عکس با برچسب و ذخیرهٔ برش چهره‌های یافت‌شده |
-| `smile.py` | پیش‌پردازش مشترک، معماری CNN و بارگذاری وزن‌ها |
-| `train.py` | تفکیک داده، آموزش، انتخاب مدل با validation و ارزیابی نهایی |
-| `video.py` | پردازش فایل ویدئو یا وب‌کم و ترسیم کادر و برچسب |
-| `app.py` | رابط گرافیکی، کنترل پخش و نمایش نتیجهٔ هر فریم |
-| `model_variants.py` | مدل عمیق‌تر و مدل دوشاخهٔ چهره و ناحیهٔ دهان |
-| `face_alignment.py` | پیدا کردن جفت چشم و هم‌تراز کردن برش چهره پیش از طبقه‌بندی |
-| `compare_models.py` | ساخت جدول مقایسه و تصاویر نمونهٔ برش دهان و هم‌ترازسازی |
+| **Open Video…** | Select a video and preview its first frame. |
+| **Webcam** | Open the default camera. |
+| **Group Demo** | Load the included multi-person clip. |
+| **Portrait Demo** | Load the included portrait clip. |
+| **Model** | Select one of the four trained model variants. |
+| **Play / Pause** | Start playback or pause on the current frame. |
+| **Timeline** | Seek to another frame in a video file. |
+| **Restart** | Return to the beginning of the video. |
+| **Stop** | Release the video source or camera. |
+| **Current Frame** | Show the number of detected faces and predicted smile/non-smile labels in the current frame. |
 
-## نتایج این اجرا
+Video preview is silent. The percentage shown above a face is the model's softmax score for its predicted class. It can be high even when the prediction is wrong.
 
-از ۴۰۰۰ تصویر، ۳۸۴۷ برش چهره باقی ماند. تفکیک تصویرمحور و طبقه‌بندی‌شده با seed برابر ۴۲ انجام شد. ۲۶۹۲ تصویر برای آموزش، ۵۷۷ برای اعتبارسنجی و ۵۷۸ برای آزمون کنار گذاشته شد. از ۱۸ دوره، وزن دورهٔ ۱۷ با دقت اعتبارسنجی ۹۱٫۸۵٪ ذخیره شد. دقت آزمون روی برش‌ها ۹۰٫۸۳٪ بود (۵۲۵ از ۵۷۸). عددهای دمو شمارش خروجی‌های مدل در فریم‌ها هستند و دقت برچسب‌خوردهٔ ویدئو محاسبه نشده است.
+## Command-Line Inference
 
-وزن‌ها در `results/smile_cnn.pt`، عددها در `results/metrics.json` و روند آموزش در `results/history.csv`، `results/training_log.txt` و `results/learning_curves.png` هستند. `results/confusion_matrix.png` و `results/test_errors.png` خطاهای آزمون را نشان می‌دهند.
+Run these commands from the repository root using the Python environment where the dependencies are installed.
 
-## آزمایش‌های تکمیلی
+```bash
+# Process the included group video with the original CNN
+python video.py --input demo/dublin.mp4
 
-در **Deeper CNN** یک کانولوشن ۳×۳ با ۶۴ کانال قبل از Average Pooling اضافه شد. **Face + Mouth CNN** علاوه بر مسیر چهرهٔ کامل، از یک برش ثابت ۲۴×۳۲ از پایین چهره ویژگی می‌گیرد. شبکه ویژگی‌های هر دو شاخه را قبل از طبقه‌بندی به هم می‌چسباند.
+# Use the default webcam
+python video.py --camera 0
 
-در **Aligned Face + Mouth CNN**، OpenCV در نیمهٔ بالایی برش به دنبال دو چشم می‌گردد. با یک تبدیل هندسی، خط دو چشم افقی، فاصلهٔ آن‌ها ۱۶ پیکسل و نقطهٔ میانی در مختصات (۲۴، ۱۹) خروجی ۴۸×۴۸ می‌شود. اگر جفت چشم مناسب پیدا نشود، همان برش عادی به مدل می‌رسد. این روش کجی داخل صفحه را اصلاح می‌کند و به پیدا شدن هر دو چشم وابسته است.
+# Run the face-and-mouth model
+python video.py --model mouth --input demo/dublin.mp4
 
-برای هر چهار مدل، تقسیم داده با seed برابر ۴۲، ۱۸ دوره روی CPU، دسته‌های ۶۴تایی، افزایش داده با برگرداندن افقی و Adam با نرخ ۰٫۰۰۱ استفاده شد. وزن‌های هر مدل با دقت اعتبارسنجی و در صورت تساوی با کمترین خطای اعتبارسنجی انتخاب شدند.
+# Run the model trained with eye-based alignment
+python video.py --model aligned --input demo/dublin.mp4
 
-| مدل | دقت اعتبارسنجی | دقت آزمون | پاسخ درست | لبخند ازدست‌رفته | هشدار اشتباه لبخند |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| مدل اصلی | ۹۱٫۸۵٪ | ۹۰٫۸۳٪ | ۵۲۵ از ۵۷۸ | ۲۷ | ۲۶ |
-| CNN عمیق‌تر | ۹۱٫۸۵٪ | ۹۱٫۱۸٪ | ۵۲۷ از ۵۷۸ | ۲۹ | ۲۲ |
-| CNN چهره و دهان | ۹۰٫۸۱٪ | ۹۱٫۳۵٪ | ۵۲۸ از ۵۷۸ | ۱۹ | ۳۱ |
-| CNN چهره و دهان با هم‌ترازسازی | ۹۲٫۳۷٪ | ۹۱٫۱۸٪ | ۵۲۷ از ۵۷۸ | ۲۵ | ۲۶ |
+# Save annotated frames without opening a preview window
+python video.py --model aligned --input demo/dublin.mp4 --output results/aligned_demo.mp4 --no-display
+```
 
-شاخهٔ دهان در این آزمون دقت کلی را ۰٫۵۲ واحد درصد افزایش داد و از ۲۷ خطای از دست دادن لبخند به ۱۹ خطا رسید. در عوض، تعداد پیش‌بینی اشتباه لبخند از ۲۶ به ۳۱ رسید. اختلاف دقت کلی روی یک تقسیم و یک اجرای آموزشی اندازه‌گیری شده است. `Original CNN` در رابط پیش‌فرض است چون هر دو مدل تک‌مسیره در اعتبارسنجی دقت یکسان داشتند و مدل اصلی خطای اعتبارسنجی کمتر و پارامترهای کمتری داشت.
+In the OpenCV preview, press **Space** to pause/resume and **Q** or **Esc** to exit. Exported MP4 files contain annotated video frames without audio. Use `--weights` to supply a checkpoint matching the selected architecture.
 
-هم‌ترازسازی روی ۱۴۸۰ برش از ۳۸۴۷ برش اجرا شد. در آزمون ۲۱۰ تصویر هم‌تراز و ۳۶۸ تصویر با برش عادی پردازش شدند. در مقایسهٔ مستقیم با همان معماری چهره و دهان، دقت آزمون ۰٫۱۷ واحد درصد کاهش یافت و دقت اعتبارسنجی ۱٫۵۶ واحد درصد بالا رفت. تعداد هشدار اشتباه لبخند ۵ مورد کمتر و تعداد لبخند ازدست‌رفته ۶ مورد بیشتر شد.
+The default model loads `results/smile_cnn.pt`. Other variants load `results/experiments/<model>/smile_cnn.pt`.
 
-فرمان‌های تکرار آزمایش و تولید جدول مقایسه و تصویرهای `mouth_region.png` و `face_alignment.png` در `results/experiments` در ادامه آمده‌اند.
+## Dataset and Preprocessing
 
-```powershell
+GENKI-4K contains 4,000 images with expression labels: `1` for smile and `0` for non-smile. The original class counts are 2,162 smile and 1,838 non-smile images. Label row N is matched to image `fileNNNN.jpg` by its numeric ID.
+
+The preprocessing pipeline reads grayscale images, detects faces with OpenCV's frontal-face Haar cascade, keeps the largest detected face in each dataset image, adds a 12% margin, and resizes the crop to **48 × 48**. Pixel values are scaled to **[0, 1]** before classification.
+
+Face detection retained **3,847 images**. It failed on 153 images: 78 smile and 75 non-smile examples. The reported classification metrics apply to the retained face crops.
+
+If the dataset archive is missing, download the legacy **GENKI-4K** archive from the [official MPLab dataset page](https://mplab.ucsd.edu/398/) and save it as `data/genki4k.tar`. The preparation script reads the archive directly.
+
+```bash
+# Prepare ordinary face crops
+python prepare_data.py
+
+# Prepare aligned crops, with ordinary crops as fallback
+python prepare_data.py --align
+```
+
+The generated files are `data/genki_faces.npz` and `data/genki_faces_aligned.npz`.
+
+## Models
+
+| CLI name | Architecture | Parameters |
+| --- | --- | ---: |
+| `baseline` | Three Conv–BatchNorm–ReLU–MaxPool blocks with 16, 32, and 64 channels, followed by average pooling and a fully connected classifier. | 60,466 |
+| `deep` | Adds a 64-channel 3 × 3 convolution, BatchNorm, and ReLU before the final average pooling. | 97,458 |
+| `mouth` | Combines full-face features with a separate CNN branch operating on a fixed 24 × 32 lower-face crop. | 89,890 |
+| `aligned` | Uses the face-and-mouth architecture with eye-based alignment during preprocessing and inference. | 89,890 |
+
+The lower-face branch uses rows `23:47` and columns `8:40` of the 48 × 48 input. Its features are concatenated with the full-face features before classification.
+
+The alignment pipeline detects an eye pair and applies rotation, scaling, and translation. In the output, the eye centers are 16 pixels apart and their midpoint is at `(24, 19)`. Images without a suitable eye pair use the ordinary face crop. Alignment was applied to 1,480 of 3,847 retained images, including 210 of the 578 test images.
+
+![Example of eye-based face alignment](results/experiments/face_alignment.png)
+
+## Training and Evaluation
+
+The image-level stratified split uses seed **42** and contains:
+
+| Split | Images | No smile | Smile |
+| --- | ---: | ---: | ---: |
+| Training | 2,692 | 1,234 | 1,458 |
+| Validation | 577 | 264 | 313 |
+| Test | 578 | 265 | 313 |
+
+All recorded experiments use 18 epochs, batches of 64, Adam with a learning rate of 0.001, cross-entropy loss, and random horizontal flips on the training split. Checkpoints are selected by validation accuracy, with lower validation loss breaking ties. Each experiment's test metrics are computed after loading its selected checkpoint.
+
+```bash
+# Train the original model used by the default application
+python train.py
+
+# Train the baseline comparison run and the additional variants
 python train.py --model baseline --output results/experiments/baseline
 python train.py --model deep
 python train.py --model mouth
-python prepare_data.py --align
 python train.py --model aligned
+
+# Generate the comparison table and preprocessing illustrations
 python compare_models.py
 ```
 
-## منابع داده و کلیپ
+Run both preprocessing commands first when reproducing all experiments. `compare_models.py` expects completed results for all four models and both prepared datasets.
 
-- **The MPLab GENKI Database, GENKI-4K Subset**، Machine Perception Laboratory، دانشگاه UC San Diego. [صفحهٔ رسمی و دانلود](https://mplab.ucsd.edu/398/)
-- **Dublin Castle, Ireland: Check in with Vice President Biden**، The White House، مالکیت عمومی. `demo/dublin.mp4` برشی ۸ ثانیه‌ای از ثانیهٔ ۷۲ منبع، بی‌صدا و کوچک‌شده است. نسخهٔ `dublin_annotated.mp4` کادر و برچسب مدل دارد. [منبع کلیپ](https://commons.wikimedia.org/wiki/File:Dublin_Castle,_Ireland-_Check_in_with_Vice_President_Biden.webm)
-- **20140529 - Smiling**، Clément Bucco-Lechat، تحت [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). `demo/portrait.webm` فایل اصلی است. `results/portrait_annotated.mp4` با حذف صدا و افزودن کادر و برچسب تحت همان مجوز ارائه می‌شود. [منبع کلیپ](https://commons.wikimedia.org/wiki/File:20140529_-_Smiling.webm)
-- اسلایدهای درس `DL2.pdf` (صفحه‌های ۵ و ۶) و `DL4.pdf` (صفحهٔ ۷) برای مرور کانولوشن، Pooling و Dropout.
+To check the training workflow with a short run in a separate output directory:
+
+```bash
+python train.py --epochs 1 --output results/smoke
+```
+
+## Recorded Results
+
+All four models were evaluated on the same 578 test image IDs. The aligned variant uses normalized crops where eye detection succeeds and ordinary crops for the remaining images.
+
+| Model | Best epoch | Validation accuracy | Test accuracy | Correct | Macro F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original CNN | 17 | 91.85% | 90.83% | 525/578 | 90.77% |
+| Deeper CNN | 17 | 91.85% | 91.18% | 527/578 | 91.13% |
+| Face + Mouth CNN | 18 | 90.81% | **91.35%** | **528/578** | **91.26%** |
+| Aligned Face + Mouth CNN | 18 | **92.37%** | 91.18% | 527/578 | 91.11% |
+
+The majority-class test baseline is **54.15%**. The face-and-mouth model gains three correct predictions over the original CNN. Compared with the face-and-mouth model, alignment increases validation accuracy by 1.56 percentage points and decreases test accuracy by 0.17 percentage points, equivalent to one test image.
+
+| Model | Missed smiles | Non-smiles predicted as smiles |
+| --- | ---: | ---: |
+| Original CNN | 27 | 26 |
+| Deeper CNN | 29 | 22 |
+| Face + Mouth CNN | 19 | 31 |
+| Aligned Face + Mouth CNN | 25 | 26 |
+
+The original CNN is the application's default. Among the two single-branch models it has equal validation accuracy, lower validation loss, and fewer parameters. Every variant is available through the model selector.
+
+Each training run saves a checkpoint, `metrics.json`, `history.csv`, learning curves, a confusion matrix, and example images. The comparison data are available in [model_comparison.csv](results/experiments/model_comparison.csv).
+
+![Original CNN training and validation curves](results/learning_curves.png)
+
+## Limitations
+
+- Results come from one image-level split and one training run per model. The small differences between models need further evaluation across runs.
+- Person identities are unavailable in the supplied labels, so the split does not establish identity-disjoint evaluation.
+- Classification is conditional on successful face detection. Small, occluded, or strongly rotated faces may be missed.
+- Eye-based alignment depends on detecting a plausible eye pair. It corrects in-plane rotation and standardizes eye positions; profile views remain difficult.
+- The fixed lower-face crop can include a different region when the head is rotated or the initial face crop is inaccurate.
+- The included portrait clip exposes missed subtle smiles. The demo videos have no frame-by-frame reference labels, so no numerical video accuracy is reported.
+
+## Project Structure
+
+```text
+.
+├── app.py                  # Tkinter interface and playback controls
+├── Start_HappyFace.bat      # Windows launcher
+├── smile.py                # Shared preprocessing and original CNN
+├── model_variants.py       # Model definitions and checkpoint loading
+├── face_alignment.py       # Eye detection and geometric normalization
+├── prepare_data.py         # Dataset validation and crop preparation
+├── train.py                # Training, checkpoint selection, and evaluation
+├── video.py                # Frame annotation and command-line inference
+├── compare_models.py       # Comparison table and preprocessing figures
+├── requirements.txt
+├── data/                   # GENKI-4K archive and prepared arrays
+├── demo/                   # Input clips
+└── results/                # Weights, metrics, plots, and annotated clips
+    └── experiments/         # baseline, deep, mouth, and aligned runs
+```
+
+## Data and Media Credits
+
+- **The MPLab GENKI Database, GENKI-4K Subset**, Machine Perception Laboratory, University of California, San Diego. [Official dataset page](https://mplab.ucsd.edu/398/)
+- **Dublin Castle, Ireland: Check in with Vice President Biden**, The White House, public domain. `demo/dublin.mp4` is an eight-second excerpt starting at 00:01:12, resized and exported without audio. The annotated version adds model predictions. [Source video and attribution](https://commons.wikimedia.org/wiki/File:Dublin_Castle,_Ireland-_Check_in_with_Vice_President_Biden.webm)
+- **20140529 - Smiling**, Clément Bucco-Lechat, licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). `demo/portrait.webm` is the source clip. `results/portrait_annotated.mp4` adds model labels and boxes and removes audio; the adapted video is shared under the same license. [Source video and attribution](https://commons.wikimedia.org/wiki/File:20140529_-_Smiling.webm)
