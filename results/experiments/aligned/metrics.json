@@ -1,0 +1,92 @@
+{
+  "model": "aligned",
+  "class_order": [
+    "No smile",
+    "Smile"
+  ],
+  "seed": 42,
+  "epochs": 18,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "device": "cpu",
+  "parameters": 89890,
+  "raw_class_counts": [
+    1838,
+    2162
+  ],
+  "skipped_no_face_by_class": [
+    75,
+    78
+  ],
+  "split_class_counts": {
+    "train": [
+      1234,
+      1458
+    ],
+    "val": [
+      264,
+      313
+    ],
+    "test": [
+      265,
+      313
+    ]
+  },
+  "best_epoch": 18,
+  "best_val_accuracy": 0.9237435008665511,
+  "test_loss": 0.23307128554809464,
+  "test_accuracy": 0.9117647058823529,
+  "test_majority_baseline": 0.5415224913494809,
+  "confusion_matrix": [
+    [
+      239,
+      26
+    ],
+    [
+      25,
+      288
+    ]
+  ],
+  "classification_report": {
+    "No smile": {
+      "precision": 0.9053030303030303,
+      "recall": 0.9018867924528302,
+      "f1-score": 0.9035916824196597,
+      "support": 265.0
+    },
+    "Smile": {
+      "precision": 0.9171974522292994,
+      "recall": 0.9201277955271565,
+      "f1-score": 0.9186602870813397,
+      "support": 313.0
+    },
+    "accuracy": 0.9117647058823529,
+    "macro avg": {
+      "precision": 0.9112502412661648,
+      "recall": 0.9110072939899934,
+      "f1-score": 0.9111259847504998,
+      "support": 578.0
+    },
+    "weighted avg": {
+      "precision": 0.9117441272977054,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.911751670757213,
+      "support": 578.0
+    }
+  },
+  "aligned_counts": {
+    "train": 1048,
+    "val": 222,
+    "test": 210
+  },
+  "test_by_eye_pair": {
+    "aligned": {
+      "correct": 199,
+      "images": 210
+    },
+    "fallback": {
+      "correct": 328,
+      "images": 368
+    }
+  }
+}

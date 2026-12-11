@@ -1,0 +1,5 @@
+model,parameters,best_epoch,validation_accuracy,test_accuracy,correct,test_images,macro_f1,missed_smiles,false_smiles
+Original CNN,60466,17,91.85,90.83,525,578,90.77,27,26
+Deeper CNN,97458,17,91.85,91.18,527,578,91.13,29,22
+Face + Mouth CNN,89890,18,90.81,91.35,528,578,91.26,19,31
+Aligned Face + Mouth CNN,89890,18,92.37,91.18,527,578,91.11,25,26

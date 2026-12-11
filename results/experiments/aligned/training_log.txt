@@ -1,0 +1,23 @@
+Device: cpu | split sizes: {'train': 2692, 'val': 577, 'test': 578}
+Epoch 01 | train 0.6688, 59.73% | val 0.6368, 66.90%
+Epoch 02 | train 0.5406, 74.11% | val 0.4620, 80.07%
+Epoch 03 | train 0.3765, 84.62% | val 0.3440, 85.79%
+Epoch 04 | train 0.3080, 87.33% | val 0.2882, 88.04%
+Epoch 05 | train 0.2617, 89.93% | val 0.2779, 88.56%
+Epoch 06 | train 0.2068, 92.27% | val 0.2629, 88.73%
+Epoch 07 | train 0.1997, 92.31% | val 0.2551, 89.95%
+Epoch 08 | train 0.1955, 92.16% | val 0.3812, 86.83%
+Epoch 09 | train 0.1899, 92.50% | val 0.2483, 89.43%
+Epoch 10 | train 0.1464, 94.80% | val 0.2644, 89.95%
+Epoch 11 | train 0.1344, 94.65% | val 0.2700, 89.43%
+Epoch 12 | train 0.1326, 94.95% | val 0.2487, 90.64%
+Epoch 13 | train 0.1240, 95.32% | val 0.2602, 90.29%
+Epoch 14 | train 0.1183, 95.69% | val 0.2365, 91.85%
+Epoch 15 | train 0.1099, 96.06% | val 0.2372, 89.60%
+Epoch 16 | train 0.0999, 96.92% | val 0.3424, 88.21%
+Epoch 17 | train 0.1095, 96.17% | val 0.4278, 85.62%
+Epoch 18 | train 0.1611, 93.57% | val 0.2353, 92.37%
+Best epoch: 18 | val accuracy: 92.37%
+Test accuracy: 91.18% | test loss: 0.2331
+[[239  26]
+ [ 25 288]]

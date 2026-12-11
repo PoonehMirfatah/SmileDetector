@@ -1,0 +1,77 @@
+{
+  "model": "mouth",
+  "class_order": [
+    "No smile",
+    "Smile"
+  ],
+  "seed": 42,
+  "epochs": 18,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "device": "cpu",
+  "parameters": 89890,
+  "raw_class_counts": [
+    1838,
+    2162
+  ],
+  "skipped_no_face_by_class": [
+    75,
+    78
+  ],
+  "split_class_counts": {
+    "train": [
+      1234,
+      1458
+    ],
+    "val": [
+      264,
+      313
+    ],
+    "test": [
+      265,
+      313
+    ]
+  },
+  "best_epoch": 18,
+  "best_val_accuracy": 0.9081455805892548,
+  "test_loss": 0.23749575173566084,
+  "test_accuracy": 0.9134948096885813,
+  "test_majority_baseline": 0.5415224913494809,
+  "confusion_matrix": [
+    [
+      234,
+      31
+    ],
+    [
+      19,
+      294
+    ]
+  ],
+  "classification_report": {
+    "No smile": {
+      "precision": 0.924901185770751,
+      "recall": 0.8830188679245283,
+      "f1-score": 0.9034749034749034,
+      "support": 265.0
+    },
+    "Smile": {
+      "precision": 0.9046153846153846,
+      "recall": 0.939297124600639,
+      "f1-score": 0.9216300940438872,
+      "support": 313.0
+    },
+    "accuracy": 0.9134948096885813,
+    "macro avg": {
+      "precision": 0.9147582851930678,
+      "recall": 0.9111579962625836,
+      "f1-score": 0.9125524987593954,
+      "support": 578.0
+    },
+    "weighted avg": {
+      "precision": 0.9139159681900769,
+      "recall": 0.9134948096885813,
+      "f1-score": 0.9133063475027442,
+      "support": 578.0
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "model": "deep",
+  "class_order": [
+    "No smile",
+    "Smile"
+  ],
+  "seed": 42,
+  "epochs": 18,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "device": "cpu",
+  "parameters": 97458,
+  "raw_class_counts": [
+    1838,
+    2162
+  ],
+  "skipped_no_face_by_class": [
+    75,
+    78
+  ],
+  "split_class_counts": {
+    "train": [
+      1234,
+      1458
+    ],
+    "val": [
+      264,
+      313
+    ],
+    "test": [
+      265,
+      313
+    ]
+  },
+  "best_epoch": 17,
+  "best_val_accuracy": 0.9185441941074524,
+  "test_loss": 0.2957815781596623,
+  "test_accuracy": 0.9117647058823529,
+  "test_majority_baseline": 0.5415224913494809,
+  "confusion_matrix": [
+    [
+      243,
+      22
+    ],
+    [
+      29,
+      284
+    ]
+  ],
+  "classification_report": {
+    "No smile": {
+      "precision": 0.8933823529411765,
+      "recall": 0.9169811320754717,
+      "f1-score": 0.9050279329608939,
+      "support": 265.0
+    },
+    "Smile": {
+      "precision": 0.9281045751633987,
+      "recall": 0.9073482428115016,
+      "f1-score": 0.9176090468497576,
+      "support": 313.0
+    },
+    "accuracy": 0.9117647058823529,
+    "macro avg": {
+      "precision": 0.9107434640522876,
+      "recall": 0.9121646874434867,
+      "f1-score": 0.9113184899053257,
+      "support": 578.0
+    },
+    "weighted avg": {
+      "precision": 0.9121852172241446,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.9118408890979429,
+      "support": 578.0
+    }
+  }
+}
